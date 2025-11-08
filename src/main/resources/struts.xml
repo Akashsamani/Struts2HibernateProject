@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+        "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+    <!-- Enable devMode for development -->
+    <constant name="struts.devMode" value="true" />
+    <constant name="struts.enable.DynamicMethodInvocation" value="true" />
+    <constant name="struts.custom.i18n.resources" value="global" />
+    
+    <!-- Package for user actions -->
+    <package name="user" namespace="/" extends="struts-default,json-default">
+        
+        <!-- User Registration Actions -->
+        <action name="showRegistrationForm" class="com.example.action.UserAction" method="showRegistrationForm">
+            <result name="success">/registration.jsp</result>
+            <result name="error">/error.jsp</result>
+        </action>
+        
+        <action name="register" class="com.example.action.UserAction" method="register">
+            <result name="success">/success.jsp</result>
+            <result name="input">/registration.jsp</result>
+            <result name="error">/error.jsp</result>
+        </action>
+        
+        <action name="listUsers" class="com.example.action.UserAction" method="listUsers">
+            <result name="success">/userList.jsp</result>
+            <result name="error">/error.jsp</result>
+        </action>
+        
+        <!-- Province Actions for AJAX -->
+        <action name="getProvinces" class="com.example.action.ProvinceAction" method="getProvincesByCountry">
+            <result name="success" type="json">
+                <param name="includeProperties">provinces\[\d+\]\.provinceId,provinces\[\d+\]\.name</param>
+            </result>
+            <result name="error" type="json">
+                <param name="includeProperties">errorMessage</param>
+            </result>
+        </action>
+        
+    </package>
+    
+    <!-- Default action -->
+    <action name="index">
+        <result>/index.jsp</result>
+    </action>
+    
+</struts>
